@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+
+  --color-cream: #FDF7F4;
+  --color-rose-velvet: #E58FA3;
+  --color-rose-deep: #B95770;
+  --color-rose-soft: #FCF0F3;
+  --color-lavender-calm: #C5B4E3;
+  --color-lavender-deep: #6F5A9E;
+  --color-lavender-soft: #F4F0FA;
+  --color-peach-soft: #F4C7B8;
+  --color-peach-wash: #FDF1EC;
+  --color-sage: #4D8568;
+  --color-sage-soft: #ECF4EF;
+  --color-night-bg: #18131E;
+  --color-night-card: #241C2E;
+  --color-night-elevated: #2F253B;
+  --color-night-border: #3B2F4A;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #FDF7F4;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F7EFEA;
+  --border-hairline: #EFE3DD;
+  --text-primary: #2F2329;
+  --text-secondary: #6E5D66;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #18131E;
+  --bg-surface: #241C2E;
+  --bg-subtle: #2F253B;
+  --border-hairline: #3B2F4A;
+  --text-primary: #F5EFF8;
+  --text-secondary: #BEB0CE;
+}
+
+@layer base {
+  html {
+    font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(244, 199, 184, 0.24), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(197, 180, 227, 0.2), transparent 38%),
+      radial-gradient(circle at 50% 96%, rgba(229, 143, 163, 0.14), transparent 42%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(229, 143, 163, 0.11), transparent 36%),
+      radial-gradient(circle at 88% 14%, rgba(197, 180, 227, 0.12), transparent 38%),
+      radial-gradient(circle at 50% 96%, rgba(244, 199, 184, 0.06), transparent 42%);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #B95770;
+  }
+
+  .dark button, .dark a, .dark select, .dark input, .dark textarea {
+    outline-color: #E58FA3;
+  }
+}
+
+/* Soft editorial card utility */
+.cozy-card {
+  box-shadow: 0 4px 24px rgba(145, 98, 112, 0.055);
+}
+
+.dark .cozy-card {
+  box-shadow: 0 6px 28px rgba(8, 5, 12, 0.32);
+}
+
+/* Gentle view switch animation */
+@keyframes tabEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tab-enter {
+  animation: tabEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes quoteFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-quote-fade {
+  animation: quoteFade 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 3D Flashcard Flip */
+.perspective-1000 {
+  perspective: 1100px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Smooth privacy blur */
+.privacy-blur {
+  filter: blur(8px);
+  user-select: none;
+  pointer-events: none;
+  transition: filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.privacy-clear {
+  filter: blur(0px);
+  transition: filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Gentle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(185, 138, 152, 0.32);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(197, 180, 227, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
